@@ -1,26 +1,252 @@
+
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Выбор даты и времени</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <!--
-      ЗАДАНИЕ
-      ========
-      Сверстать страницу выбора даты и времени по своему макету.
-
-      Пока это только вёрстка. Никакого JavaScript — ни кликов,
-      ни переходов, ни выбора дня. Всё статично.
-
-      Стили пишите в styles.css. Разметку — здесь.
-    -->
-
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BORODA — Выбор даты и времени</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
     <div class="page">
-      <!-- Начните отсюда. Разметьте шапку, основную область
-           с календарём и слотами, подвал. -->
+
+        <!-- Шапка сайта -->
+        <header class="header">
+            <a class="logo" href="#">
+                <span class="logo-mark">B</span>
+                <span class="logo-text">BORODA</span>
+            </a>
+
+            <nav class="nav-links">
+                <a class="nav-item" href="#">Услуги</a>
+                <a class="nav-item" href="#">Мастера</a>
+                <a class="nav-item active" href="#">Онлайн-запись</a>
+                <a class="nav-item" href="#">Контакты</a>
+            </nav>
+        </header>
+
+        <!-- Основная часть -->
+        <main class="main-booking">
+            <section class="booking-content">
+
+                <div class="page-heading">
+                    <p class="eyebrow">ОНЛАЙН-ЗАПИСЬ</p>
+                    <h1 class="page-title">Выберите дату и время</h1>
+                    <p class="page-description">
+                        Осталось совсем немного — выберите удобное время для визита.
+                    </p>
+                </div>
+
+                <!-- Этапы записи -->
+                <div class="step-indicator">
+                    <div class="step completed">
+                        <span class="step-circle">✓</span>
+                        <span class="step-label">Мастер</span>
+                    </div>
+
+                    <span class="step-line"></span>
+
+                    <div class="step completed">
+                        <span class="step-circle">✓</span>
+                        <span class="step-label">Услуга</span>
+                    </div>
+
+                    <span class="step-line active-line"></span>
+
+                    <div class="step active">
+                        <span class="step-circle">3</span>
+                        <span class="step-label">Дата и время</span>
+                    </div>
+
+                    <span class="step-line"></span>
+
+                    <div class="step">
+                        <span class="step-circle empty">4</span>
+                        <span class="step-label muted-label">Контакты</span>
+                    </div>
+                </div>
+
+                <!-- Календарь и время -->
+                <div class="booking-container">
+
+                    <section class="calendar-section">
+                        <div class="section-heading">
+                            <div>
+                                <p class="section-kicker">ДАТА ВИЗИТА</p>
+                                <h2>Выберите день</h2>
+                            </div>
+                            <span class="calendar-icon">▦</span>
+                        </div>
+
+                        <div class="calendar-header">
+                            <button class="month-arrow" type="button">‹</button>
+                            <h3 class="month-name">Июнь 2026</h3>
+                            <button class="month-arrow" type="button">›</button>
+                        </div>
+
+                        <div class="calendar-grid">
+                            <span class="weekday">ПН</span>
+                            <span class="weekday">ВТ</span>
+                            <span class="weekday">СР</span>
+                            <span class="weekday">ЧТ</span>
+                            <span class="weekday">ПТ</span>
+                            <span class="weekday">СБ</span>
+                            <span class="weekday">ВС</span>
+
+                            <span class="calendar-day muted">1</span>
+                            <span class="calendar-day">2</span>
+                            <span class="calendar-day">3</span>
+                            <span class="calendar-day">4</span>
+                            <span class="calendar-day">5</span>
+                            <span class="calendar-day">6</span>
+                            <span class="calendar-day">7</span>
+
+                            <span class="calendar-day">8</span>
+                            <span class="calendar-day">9</span>
+                            <span class="calendar-day">10</span>
+                            <span class="calendar-day">11</span>
+                            <span class="calendar-day">12</span>
+                            <span class="calendar-day">13</span>
+                            <span class="calendar-day">14</span>
+
+                            <span class="calendar-day">15</span>
+                            <span class="calendar-day">16</span>
+                            <span class="calendar-day">17</span>
+                            <span class="calendar-day">18</span>
+                            <span class="calendar-day">19</span>
+                            <span class="calendar-day">20</span>
+                            <span class="calendar-day">21</span>
+
+                            <span class="calendar-day">22</span>
+                            <span class="calendar-day">23</span>
+                            <span class="calendar-day">24</span>
+                            <span class="calendar-day selected">25</span>
+                            <span class="calendar-day">26</span>
+                            <span class="calendar-day">27</span>
+                            <span class="calendar-day">28</span>
+
+                            <span class="calendar-day">29</span>
+                            <span class="calendar-day">30</span>
+                            <span class="calendar-day muted">1</span>
+                            <span class="calendar-day muted">2</span>
+                            <span class="calendar-day muted">3</span>
+                            <span class="calendar-day muted">4</span>
+                            <span class="calendar-day muted">5</span>
+                        </div>
+
+                        <div class="calendar-note">
+                            <span class="note-dot"></span>
+                            Выбранная дата отмечена оранжевым
+                        </div>
+                    </section>
+
+                    <!-- Доступное время -->
+                    <section class="time-section">
+                        <div class="section-heading">
+                            <div>
+                                <p class="section-kicker">СВОБОДНЫЕ СЛОТЫ</p>
+                                <h2>Доступное время</h2>
+                            </div>
+                            <span class="time-icon">◷</span>
+                        </div>
+
+                        <p class="selected-date">Четверг, 25 июня</p>
+
+                        <div class="time-group">
+                            <h3>Утро</h3>
+                            <div class="time-slots">
+                                <button class="time-slot" type="button">10:00</button>
+                                <button class="time-slot" type="button">10:30</button>
+                                <button class="time-slot busy" disabled>11:00</button>
+                                <button class="time-slot" type="button">11:30</button>
+                            </div>
+                        </div>
+
+                        <div class="time-group">
+                            <h3>День</h3>
+                            <div class="time-slots">
+                                <button class="time-slot" type="button">12:00</button>
+                                <button class="time-slot selected" type="button">13:00</button>
+                                <button class="time-slot" type="button">14:00</button>
+                                <button class="time-slot busy" disabled>15:00</button>
+                            </div>
+                        </div>
+
+                        <div class="time-group">
+                            <h3>Вечер</h3>
+                            <div class="time-slots">
+                                <button class="time-slot" type="button">16:00</button>
+                                <button class="time-slot" type="button">17:00</button>
+                                <button class="time-slot" type="button">18:00</button>
+                                <button class="time-slot" type="button">19:00</button>
+                            </div>
+                        </div>
+
+                        <div class="time-legend">
+                            <span><i class="legend-mark free"></i>Свободно</span>
+                            <span><i class="legend-mark occupied"></i>Занято</span>
+                            <span><i class="legend-mark chosen"></i>Выбрано</span>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Информация о записи -->
+                <div class="booking-summary">
+                    <div class="summary-info">
+                        <span class="summary-label">ВАША ЗАПИСЬ</span>
+                        <strong class="summary-value">25 июня, 13:00</strong>
+                        <span class="summary-description">
+                            Мастер: Дмитрий · Услуга: Мужская стрижка
+                        </span>
+                    </div>
+
+                    <a href="#" class="next-button">
+                        Далее <span>→</span>
+                    </a>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- Подвал сайта -->
+        <footer class="footer">
+            <div class="footer-content">
+
+                <div class="footer-brand">
+                    <span class="footer-mark">B</span>
+                    <div>
+                        <strong>BORODA</strong>
+                        <span>МУЖСКАЯ ПАРИКМАХЕРСКАЯ</span>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <strong>НАВИГАЦИЯ</strong>
+                    <a href="#">Услуги</a>
+                    <a href="#">Мастера</a>
+                    <a href="#">Онлайн-запись</a>
+                </div>
+
+                <div class="footer-column">
+                    <strong>КОНТАКТЫ</strong>
+                    <span>+7 (900) 000-00-00</span>
+                    <span>Ежедневно, 10:00–21:00</span>
+                </div>
+
+                <div class="footer-column">
+                    <strong>МЫ В СЕТИ</strong>
+                    <a href="#">ВКонтакте</a>
+                    <a href="#">Telegram</a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 BORODA. Все права защищены.</span>
+                <span>Место, где создают стиль.</span>
+            </div>
+        </footer>
+
     </div>
-  </body>
+</body>
 </html>
